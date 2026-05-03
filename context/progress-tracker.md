@@ -4,11 +4,11 @@ Update this file whenever the current phase, active feature, or implementation s
 
 ## Current Phase
 
-- Foundation complete
+- Editor chrome complete
 
 ## Current Goal
 
-- Verify the implemented design system foundation and prepare the next feature unit.
+- Verify the editor chrome implementation and prepare the next editor feature unit.
 
 ## Completed
 
@@ -17,6 +17,10 @@ Update this file whenever the current phase, active feature, or implementation s
 - Updated root metadata and global body styling in `app/layout.tsx`.
 - Added canvas palette, shape, and edge constants in `types/canvas.ts`.
 - Replaced the scaffold home page with a token-based dark workspace preview in `app/page.tsx`.
+- Implemented the editor chrome from `context/feature-specs/02-editor-chrome.md`.
+- Added the reusable `EditorNavbar`, floating `ProjectSidebar`, and future-ready dialog pattern.
+- Added the missing shadcn-style `Button` and `Tabs` primitives plus `cn()` utility required by the editor chrome.
+- Composed `EditorNavbar` and `ProjectSidebar` into a reusable `EditorLayout` and used it on the root editor page.
 
 ## In Progress
 
@@ -24,7 +28,7 @@ Update this file whenever the current phase, active feature, or implementation s
 
 ## Next Up
 
-- Define and implement the next feature unit from the feature specs.
+- Define and implement the next editor feature unit from the feature specs.
 
 ## Open Questions
 
@@ -40,3 +44,10 @@ Update this file whenever the current phase, active feature, or implementation s
 - Read the required project context, `AGENTS.md`, the local Next.js 16 docs for layouts/pages, CSS, fonts, and metadata, then implemented and verified the design system foundation.
 - `npm.cmd run lint` passes.
 - `npm.cmd run build` passes after allowing network access for `next/font/google` font fetching.
+- Started `context/feature-specs/02-editor-chrome.md`; this checkout was missing the UI primitive files and icon/Radix dependencies needed for the specified chrome, so those are being added with the feature.
+- Completed `context/feature-specs/02-editor-chrome.md`.
+- `npm.cmd run lint` passes.
+- `npm.cmd run build` passes.
+- Integrated the editor chrome components into the page through `components/editor/editor-layout.tsx`.
+- `npm.cmd run lint` passes after layout integration.
+- `npm.cmd run build` passes after layout integration.
