@@ -1,3 +1,4 @@
+import { EditorLayout } from "@/components/editor/editor-layout";
 import { NODE_COLORS } from "@/types/canvas";
 
 export default function Home() {
@@ -36,64 +37,8 @@ export default function Home() {
   ];
 
   return (
-    <main className="min-h-screen bg-base text-copy-primary">
-      <nav className="flex h-16 items-center justify-between border-b border-surface-border bg-surface px-6">
-        <div className="flex items-center gap-3">
-          <div className="grid h-9 w-9 place-items-center rounded-xl border border-surface-border bg-accent-dim font-mono text-sm font-semibold text-brand">
-            G
-          </div>
-          <div>
-            <p className="text-sm font-semibold leading-5">Ghost AI</p>
-            <p className="text-xs text-copy-muted">System design workspace</p>
-          </div>
-        </div>
-        <div className="hidden items-center gap-2 text-xs text-copy-muted sm:flex">
-          <span className="rounded-xl border border-surface-border bg-elevated px-3 py-1.5">
-            Draft canvas
-          </span>
-          <span className="rounded-xl border border-surface-border bg-elevated px-3 py-1.5 text-brand">
-            Live
-          </span>
-        </div>
-      </nav>
-
-      <section className="grid min-h-[calc(100vh-4rem)] grid-cols-1 lg:grid-cols-[20rem_1fr_22rem]">
-        <aside className="border-b border-surface-border bg-surface/80 p-4 lg:border-b-0 lg:border-r">
-          <div className="space-y-3">
-            <div className="rounded-2xl border border-surface-border bg-elevated p-4">
-              <p className="text-xs font-medium uppercase tracking-normal text-copy-muted">
-                Project
-              </p>
-              <h1 className="mt-2 text-2xl font-semibold leading-tight">
-                Checkout Platform
-              </h1>
-              <p className="mt-2 text-sm leading-6 text-copy-secondary">
-                AI-assisted architecture draft with shared editing and spec
-                generation.
-              </p>
-            </div>
-
-            <div className="rounded-2xl border border-surface-border bg-elevated p-4">
-              <p className="text-sm font-medium text-copy-secondary">
-                Templates
-              </p>
-              <div className="mt-3 grid gap-2">
-                {["Monolith", "Microservices", "Event driven"].map(
-                  (template) => (
-                    <button
-                      className="rounded-xl border border-surface-border bg-subtle px-3 py-2 text-left text-sm text-copy-secondary transition hover:border-border-subtle hover:text-copy-primary"
-                      key={template}
-                      type="button"
-                    >
-                      {template}
-                    </button>
-                  ),
-                )}
-              </div>
-            </div>
-          </div>
-        </aside>
-
+    <EditorLayout>
+      <section className="grid min-h-[calc(100vh-3.5rem)] grid-cols-1 lg:grid-cols-[1fr_22rem]">
         <div className="relative min-h-[32rem] overflow-hidden bg-base">
           <div className="absolute inset-0 bg-[linear-gradient(to_right,var(--border-default)_1px,transparent_1px),linear-gradient(to_bottom,var(--border-default)_1px,transparent_1px)] bg-[size:48px_48px] opacity-30" />
           <div className="absolute left-1/2 top-1/2 h-[32rem] w-[44rem] -translate-x-1/2 -translate-y-1/2">
@@ -163,6 +108,6 @@ export default function Home() {
           </div>
         </aside>
       </section>
-    </main>
+    </EditorLayout>
   );
 }
